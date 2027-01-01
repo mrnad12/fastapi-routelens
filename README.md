@@ -8,18 +8,24 @@ routes and nested dependencies, discover callables shared across endpoints, and
 inspect declared cache and scope settings without running endpoint bodies or
 inspected dependencies.
 
-![RouteLens dashboard](docs/dashboard.png)
+![RouteLens dashboard](https://raw.githubusercontent.com/mrnad12/fastapi-routelens/main/docs/dashboard.png)
 
 ## Installation
 
-Install directly from GitHub:
+Install from PyPI once the 0.1.0 release is published:
+
+```sh
+pip install fastapi-routelens
+```
+
+Or install directly from GitHub:
 
 ```sh
 pip install git+https://github.com/mrnad12/fastapi-routelens.git
 ```
 
 The package requires Python 3.10+ and FastAPI 0.115+. RouteLens is a preview
-release (0.1.0) and is not yet published on PyPI.
+release (0.1.0).
 
 For local development, clone this repository and run `pip install -e '.[dev]'`.
 
