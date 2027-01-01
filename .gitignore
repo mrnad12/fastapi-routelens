@@ -1,0 +1,14 @@
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+routelens.html
+.browser*/
+*.egg-info/
+routelens-demo.html
+demo.html
+demo-preview.png

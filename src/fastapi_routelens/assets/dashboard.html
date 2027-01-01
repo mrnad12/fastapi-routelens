@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="@@CSP@@">
+<title>RouteLens · @@TITLE@@</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 25 25"><path d="M5 6h10m-2 0 6 6m-6-6 6 13M5 6v13h10" stroke="currentColor" fill="none" stroke-width="1.8"/><circle cx="5" cy="6" r="3" fill="currentColor"/><circle cx="19" cy="12" r="3" fill="currentColor"/><circle cx="19" cy="19" r="3" fill="currentColor"/><circle cx="5" cy="19" r="3" fill="currentColor"/></svg></span><strong>RouteLens<span class="accent">.</span></strong><span class="version">v0.1</span></div>
+  <div class="top-actions"><span class="snapshot"><i></i> STATIC SNAPSHOT</span><button id="theme" title="Toggle color theme" aria-label="Toggle color theme">☀</button><button id="export" class="primary">↓ &nbsp; Export JSON</button></div>
+</header>
+<main>
+  <section class="intro"><div><div class="eyebrow">DEVELOPER TOOLS / DEPENDENCY INSPECTOR</div><h1>@@TITLE@@</h1><p>Find the connections behind your API. No requests, no execution.</p></div><span class="tag"><span class="accent">●</span> &nbsp; Declared dependencies</span></section>
+  <section class="metrics" aria-label="Application metrics">
+    <div class="metric"><span>HTTP &amp; WS ROUTES</span><strong id="metric-routes">0</strong><small>Registered endpoints</small></div>
+    <div class="metric"><span>UNIQUE CALLABLES</span><strong id="metric-deps">0</strong><small>Dependency identities</small></div>
+    <div class="metric"><span>SHARED CALLABLES</span><strong id="metric-shared">0</strong><small>Used across routes</small></div>
+    <div class="metric"><span>UNCACHED OCCURRENCES</span><strong id="metric-uncached">0</strong><small>Declared use_cache=False</small></div>
+  </section>
+  <section class="workspace">
+    <aside class="routes panel">
+      <div class="pane-heading"><h2>Endpoints</h2><span id="route-count" class="count">0</span></div>
+      <div class="search"><span>⌕</span><input id="search" type="search" autocomplete="off" placeholder="Search routes or deps…" aria-label="Search routes or dependencies"></div>
+      <div class="filters" id="filters" aria-label="Filter by HTTP method"></div>
+      <div id="routes" class="route-list"></div>
+      <div class="pane-footer"><span class="dot"></span> &nbsp; Read-only inspection</div>
+    </aside>
+    <section class="center panel" aria-label="Dependency graph">
+      <div class="canvas-head"><div><div class="eyebrow">SELECTED ENDPOINT</div><h2 id="selected-route">Choose an endpoint</h2><div id="selected-subtitle" class="subtle"></div></div><div class="tabs"><button id="graph-tab" class="active">Graph</button><button id="index-tab">Shared index</button></div></div>
+      <div id="canvas-toolbar" class="canvas-toolbar"><div class="legend"><span><i class="legend-dot route-dot"></i> Route</span><span><i class="legend-dot dep-dot"></i> Dependency</span><span><i class="legend-dot shared-dot"></i> Shared</span></div><div class="zoom"><button id="minus" aria-label="Zoom out">−</button><span id="zoom-label">100%</span><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button></div></div>
+      <div id="canvas" class="canvas"><svg id="graph" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive dependency tree"></svg><div id="empty" class="empty" hidden>No endpoints match your search.</div></div>
+      <div id="shared-index" class="shared-index" hidden></div>
+      <div class="canvas-footer"><span>Click a node to inspect · scroll to pan</span><span id="graph-summary"></span></div>
+    </section>
+    <aside class="details panel">
+      <div class="pane-heading"><h2>Inspector</h2><span class="icon">◎</span></div>
+      <div id="details" aria-live="polite"></div>
+    </aside>
+  </section>
+  <footer><span>RouteLens · by Nadav Avisar</span><span>Local report · No telemetry · No external assets</span></footer>
+</main>
+<script id="graph-data" type="application/json">@@DATA@@</script>
+<script nonce="@@NONCE@@">@@JS@@</script>
+</body></html>
