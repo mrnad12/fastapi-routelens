@@ -36,6 +36,7 @@ fastapi_routelens = ["assets/*.html", "assets/*.css", "assets/*.js", "py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-ra"
 
 [tool.ruff]
